@@ -31,15 +31,15 @@ rnca-literature/
 
 **你现在只需要动三个东西**：`一句话`、`代码链接(待查的)`、`状态`。其余都填好了。
 
-当前统计：21 篇 —— **必读 19 篇**，已读 2 篇。
-分类：A-rNCA基准 1 ｜ B-NCA家族 6 ｜ C-精修与拓扑 6 ｜ D-图像生成I2I 4 ｜ E-血管分割基线 4。
+当前统计：22 篇 —— **必读 20 篇**，已读 2 篇。
+分类：A-rNCA基准 1 ｜ B-NCA家族 6 ｜ C-精修与拓扑 6 ｜ D-图像生成I2I 4 ｜ E-血管分割基线 4 ｜ F-基础模型 1。
 
 ### 文献来源（老师问起时用这个）
 
 | 来源 | 篇数 | 说明 |
 |---|---|---|
 | rNCA 参考文献 | 6 | Growing NCA、GoalNCA、Med-NCA、M3D-NCA、NCAdapt、Diff-NCA（从 46 条参考文献里逐条追出） |
-| 按任务补的 | 15 | 精修/拓扑 6、I2I 生成 4、血管 baseline 4、rNCA 本体 1 |
+| 按任务补的 | 16 | 精修/拓扑 6、I2I 生成 4、血管 baseline 4、rNCA 本体 1、基础模型 1（DINOv2，Work 2 部件） |
 
 已移除：NCA 综述、μNCA、CRF 类、2019-2021 的旧精修方法、DyNCA/NoiseNCA/CAX/NCA-Morph、VNCA、LDM/DDIM/ControlNet/CycleGAN/MedSegDiff、CE-Net。需要时再按名字找回来。
 
