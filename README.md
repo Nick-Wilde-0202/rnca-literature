@@ -6,95 +6,102 @@
 
 ```
 rnca-literature/
-├── README.md        本文件：怎么用、怎么填
-├── papers.csv       主表，所有论文都在这里（用 Excel 打开也行）
-└── gaps.md          idea / 疑问记录本，随手记，不要求完整
+├── README.md        本文件：怎么用、怎么读、怎么填
+├── papers.csv       主表，所有论文（Excel / VS Code 都能开）
+└── gaps.md          idea 与疑问记录本
 ```
 
-## papers.csv 每一列填什么
+## papers.csv 每一列
 
-| 列 | 填什么 | 例子 |
+| 列 | 谁来填 | 填什么 |
 |---|---|---|
-| 分类 | 见下方 A~F | B-NCA家族 |
-| 标题 | 论文全名 | Med-NCA: Robust and Lightweight Segmentation with NCA |
-| 年份 | 发表年 | 2023 |
-| venue | 会议/期刊简称 | IPMI |
-| 论文链接 | arXiv 或 DOI 链接 | https://arxiv.org/abs/2302.03473 |
-| 代码链接 | 官方 GitHub；没有就写「无」，没查到写「待查」 | https://github.com/... |
-| 数据集 | 用的什么数据 | hippocampus, prostate |
-| 指标 | 论文报的主要指标 | Dice |
-| 一句话 | **用自己的话**说清它干了什么、跟我有什么关系（别抄摘要） | 先把全局信息在低分辨率上传一遍再分块分割，正好补 rNCA 只看得见 3×3 的短板 |
-| 相关性 | 高 / 中 / 低 | 高 |
-| 状态 | 未读 / 在读 / 已读 | 未读 |
+| 分类 | 已填 | A-rNCA基准 / B-NCA家族 / C-精修与拓扑 / D-图像生成I2I / E-血管分割基线 / F-其他 |
+| 标题 | 已填 | 论文全名 |
+| 年份 | 已填 | 发表年 |
+| venue | 已填 | 会议/期刊简称（TMI、MICCAI、CVPR…） |
+| **等级** | 已填 | 顶刊 / 顶会 / 良好 / 一般 / 存疑（老师要求：只看好的） |
+| **建议** | 已填 | 必读 / 选读 / 不读 / 已读 |
+| 论文链接 | 已填 | arXiv 或 DOI |
+| **代码链接** | 部分「待查」 | 官方 GitHub；没有写「无」 |
+| 数据集 | 已填 | 用的什么数据 |
+| 指标 | 已填 | 论文报的主要指标 |
+| **一句话** | **你填** | 自己写：它干了什么 + 跟我有什么关系 |
+| 相关性 | 已填 | 高 / 中 / 低 |
+| **状态** | **你填** | 未读 / 在读 / 已读 |
 
-## 分类
+**你现在只需要动三个东西**：`一句话`、`代码链接(待查的)`、`状态`。其余都填好了。
 
-- **A-rNCA基准**：rNCA 本体，你的对照基准
-- **B-NCA家族**：所有 NCA 变体（老师重点要的表）
-- **C-精修与拓扑**：分割后处理、refinement、拓扑损失
-- **D-图像生成I2I**：图像到图像翻译、扩散模型
-- **E-血管分割基线**：这个任务上别人能到的水平
-- **F-其他**：只被 rNCA 引用、关系不大的（数据/基础工具/无关领域）
+当前统计：61 篇 —— **必读 22 篇**，选读 20 篇，不读 14 篇，已读 5 篇。
 
-## 怎么开 GitHub 仓库（第一次，10 分钟）
+### 等级规则（老师的要求）
 
-### 1. 网页上建
-1. 打开 https://github.com 并登录
-2. 右上角 `+` → **New repository**
-3. Repository name 填 `rnca-literature`
-4. 选 **Public**（私有也行，但老师看不了）
-5. 勾选 **Add a README file**
-6. 点 **Create repository**
+- **顶刊**：TMI、MIA、TPAMI、TIP、Nature Methods、npj 系列、Distill
+- **顶会**：CVPR、ICCV、ECCV、NeurIPS、ICLR、MICCAI、IPMI、MIDL、WACV
+- **良好**：BMVC、ALIFE、ICPR、ECCVW、ShapeMI、Plant Phenomics
+- **一般**：只有 arXiv 没有正式发表
+- **存疑**：SSRN、预印本平台 → **不读**
 
-### 2. 本地把文件推上去
-先装 Git（https://git-scm.com/download/win），然后 PowerShell：
+判断方法：论文页面上看 `Published in:` 或 `Journal:`；只有 arXiv 编号就是预印本，先放「一般」。
 
-```powershell
-git --version
-git config --global user.name "你的名字"
-git config --global user.email "你的邮箱"
+---
 
-cd C:\Users\zx\Documents\Trae-CN\temp_20261127_01
-git clone https://github.com/你的用户名/rnca-literature.git
+## 怎么读（三遍法）
+
+### 第一遍：5 分钟，决定要不要读
+只看 4 个地方：**标题 → 摘要 → 图 1 → 结论最后一段**。
+问自己一句：*它和"修断裂/保持连通"有关系吗？* 没关系就标「不读」，别浪费时间。
+
+### 第二遍：20 分钟，回答 6 个问题
+1. **动机**：它认为现有方法哪里不行？（通常在 Intro 倒数第二段）
+2. **做法**：核心结构是什么？用 3 句话讲给自己听，讲不出来就是没懂。
+3. **怎么训练**：损失函数是什么？输入输出是什么？
+4. **怎么证明有效**：什么数据集、什么指标、比谁高了多少？（直接看主表）
+5. **局限**：作者自己承认什么做不了？（经常在 Discussion / Limitation）
+6. **和我有什么关系**：能替换我哪个模块？能当我哪个对照？能给我什么 idea？
+
+第 6 问的答案，就是 `papers.csv` 的「一句话」；写到 `gaps.md` 里就是 idea 草稿。
+
+### 第三遍：30 分钟，只对"要用"的论文
+只有当你**要复现它、或要把它的模块搬进自己方法**时才做：对着代码读方法部分，把关键公式抄到笔记里。
+
+### 记不住就记这 5 行（复制到 gaps.md）
+
+```
+标题：
+动机（它认为谁不行）：
+做法（3 句话）：
+结果（数据集 + 指标 + 涨多少）：
+我能用它做什么：
 ```
 
-把本文件夹里的 `README.md`、`papers.csv`、`gaps.md` 复制进 `rnca-literature`，然后：
+---
 
-```powershell
-cd rnca-literature
-git add .
-git commit -m "init: 文献表 v0"
-git push
-```
-
-### 3. 以后每次读完论文
-```powershell
-git pull
-# 改 papers.csv（加一行 / 把状态改成已读 / 填一句话）
-git add papers.csv
-git commit -m "add: Med-NCA"
-git push
-```
-
-> 不想用命令行就装 **GitHub Desktop**，操作就是「打开文件夹 → 填 summary → Commit → Push」。
-
-## 三条纪律
-
-1. **不放 PDF**。仓库只放链接，PDF 放本地「论文」文件夹。仓库过大会很痛苦，也有版权问题。
-2. **「一句话」必须自己写**。抄摘要等于没读；写不出来说明没读懂，标「在读」。
-3. **读之前先填行，读之后补内容**。不然永远开始不了。
-
-## 每周节奏（建议）
+## 每周节奏
 
 | 时间 | 做什么 |
 |---|---|
-| 周一 | 从 papers.csv 里挑 3 篇「未读 + 相关性高」，状态改「在读」 |
-| 周三 | 读完补「一句话」「数据集」「指标」，状态改「已读」 |
-| 周五 | 看 gaps.md，把本周想到的 idea 整理成 1 条，写清「依据哪篇 + 怎么验证」 |
-| 汇报前 | 从 papers.csv 筛「已读」，按 B 类排成年份表，就是老师要的 NCA 演进表 |
+| 周一 | 筛 `建议=必读` 且 `状态=未读`，挑 3 篇，改「在读」 |
+| 周二~周四 | 每天 1 篇：第一遍→第二遍，补「一句话」，改「已读」 |
+| 周五 | 整理 `gaps.md`，留 1 条最想做的 idea，写清「依据 + 怎么验证」 |
+| 汇报前 | 筛 `分类=B-NCA家族` + `状态=已读`，按年份排，就是老师要的 NCA 演进表 |
+
+## 提交（Push）三步
+
+```powershell
+cd C:\Users\zx\Documents\Trae-CN\temp_20261127_01\rnca-literature
+git add .
+git commit -m "add: 读完 Med-NCA"
+git push
+```
+
+## 三条纪律
+
+1. **不放 PDF**，只放链接。
+2. **「一句话」必须自己写**，抄摘要等于没读。
+3. **没读懂就标「在读」**，别硬写「已读」。
 
 ## 汇报固定三段式（老师要求）
 
-1. 完整讲一篇论文：动机 → idea → 具体方法 → 实验分析
+1. 完整讲一篇论文：动机 → idea → 方法 → 实验
 2. 自己的实验情况
 3. 接下来要做的几个 idea 点
