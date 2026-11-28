@@ -12,28 +12,19 @@ B-NCA家族,CAX: Cellular Automata Accelerated in JAX,2024,ICLR,顶会,选读,ht
 B-NCA家族,NCA-Morph: Medical Image Registration with Neural Cellular Automata,2024,BMVC,良好,选读,https://arxiv.org/abs/2410.22265,待查,3D 配准,Dice；HD,用 NCA 学形变场做配准；提示“形变模板去贴合”这条修复路线,中,未读
 B-NCA家族,NCAdapt: Dynamic Adaptation with Domain-Specific NCA for Continual Hippocampus Segmentation,2025,WACV,顶会,必读,https://arxiv.org/abs/2410.23368,https://github.com/MECLabTUDA/NCAdapt,hippocampus,Dice,冻结骨干；每个新域只训 384 参数适配层；换数据集不重训的方法,高,未读
 B-NCA家族,Parameter-efficient diffusion with neural cellular automata (Diff-NCA / FourierDiff-NCA),2025,npj Unconventional Computing,顶刊,必读,https://doi.org/10.1038/s44335-025-00026-4,待查,病理切片；CelebA,FID,把 NCA 当扩散骨干；傅里叶做早期全局通信；不专门训练就能 inpainting,高,未读
-B-NCA家族,Applications of Neural Cellular Automata: State of the Art; Challenges and Opportunities,2026,arXiv,一般,必读,https://arxiv.org/abs/2609.24595,无,—,—,NCA 综述；相关工作和选题池直接用它,高,未读
 C-精修与拓扑,SegRefiner: Towards Model-Agnostic Segmentation Refinement with Discrete Diffusion Process,2023,NeurIPS,顶会,必读,https://arxiv.org/abs/2312.12425,https://github.com/MengyuWang826/SegRefiner,语义/实例/DIS,Dice；边界指标,把精修当离散扩散去噪；是“扩散式精修”的直接对手；必须对比,高,未读
 C-精修与拓扑,SegFix: Model-Agnostic Boundary Refinement for Segmentation,2020,ECCV,顶会,选读,https://arxiv.org/abs/2007.04269,https://github.com/openseg-group/openseg.pytorch,Cityscapes；ADE20K；GTA5,边界指标,只替换边界像素的预测；改不了断裂；正好论证为什么需要迭代修复,中,未读
 C-精修与拓扑,CascadePSP: Toward Class-Agnostic and Very High-Resolution Segmentation,2020,CVPR,顶会,选读,https://arxiv.org/abs/2005.02551,待查,多数据集,边界 IoU,全局+局部级联精修；rNCA 论文里的对照之一,中,未读
 C-精修与拓扑,PointRend: Image Segmentation as Rendering,2019,CVPR,顶会,选读,https://arxiv.org/abs/1912.08193,https://github.com/facebookresearch/detectron2,COCO；Cityscapes,mIoU,只在不确定的点上自适应细分；可借来做自适应步数,中,未读
-C-精修与拓扑,RefineMask: Towards High-Quality Instance Segmentation with Fine-Grained Features,2021,CVPR,顶会,不读,https://arxiv.org/abs/2104.08569,待查,COCO,AP,细粒度特征逐步精修实例边界；和你的断裂修复关系弱,低,未读
-C-精修与拓扑,Look Closer to Segment Better: Boundary Patch Refinement,2021,CVPR,顶会,不读,https://arxiv.org/abs/2104.05239,待查,Cityscapes；COCO,AP,把边界 patch 放大再精修；思路已被 rNCA 的“切块不行”结论覆盖,低,未读
-C-精修与拓扑,Deepstrip: High-Resolution Boundary Refinement,2020,CVPR,顶会,不读,https://arxiv.org/abs/2003.11670,待查,多数据集,边界指标,把边界拉成条带做高分辨率重判；只处理边界,低,未读
 C-精修与拓扑,Deep Closing: Enhancing Topological Connectivity in Medical Tubular Segmentation,2024,TMI,顶刊,必读,https://doi.org/10.1109/TMI.2024.3405982,待查,管状结构,Dice；拓扑,学一个形态学闭运算来连断；和 rNCA 目标最像的传统路线,高,未读
-C-精修与拓扑,Efficient Inference in Fully Connected CRFs with Gaussian Edge Potentials,2011,NIPS,顶会,不读,https://arxiv.org/abs/1210.5644,待查,多数据集,像素准确率,经典 CRF 后处理；只能修边界；写 related work 一句话带过,低,未读
-C-精修与拓扑,Conditional Random Fields as Recurrent Neural Networks,2015,ICCV,顶会,不读,https://arxiv.org/abs/1502.03240,待查,VOC,mIoU,把 CRF 做成 RNN 端到端；历史对照,低,未读
 C-精修与拓扑,Topology-Preserving Deep Image Segmentation (TopoLoss),2019,NeurIPS,顶会,必读,https://arxiv.org/abs/1906.05404,待查,多数据集,Betti 误差,用持久同调做可微损失强制 Betti 数一致；rNCA 刻意不用拓扑损失,高,未读
 C-精修与拓扑,A Topological Loss Function for Deep Learning based Segmentation using Persistent Homology,2020,TPAMI,顶刊,选读,https://arxiv.org/abs/1910.01877,待查,多数据集,Betti 误差,另一条拓扑损失路线；比 TopoLoss 更偏理论,中,未读
 C-精修与拓扑,clDice: A Novel Topology-Preserving Loss Function for Tubular Structure Segmentation,2020,CVPR,顶会,必读,https://arxiv.org/abs/2003.07311,待查,血管/道路/神经元,Dice；clDice,中心线 Dice；血管分割最常用的拓扑损失；也是 rNCA 的评价指标,高,未读
 C-精修与拓扑,Skeleton Recall Loss for Connectivity Conserving Segmentation of Thin Tubular Structures,2024,ECCV,顶会,必读,https://arxiv.org/abs/2404.03010,待查,5 个公开数据集,Dice；拓扑,骨架召回损失；比拓扑损失省 90% 显存且支持多类,高,未读
 C-精修与拓扑,TEDS-Net: Enforcing Diffeomorphisms in Spatial Transformers to Guarantee Topology Preservation,2021,MICCAI,顶会,必读,https://arxiv.org/abs/2107.13542,https://github.com/mwyburd/TEDS-Net,心肌,拓扑正确率；Dice,学同胚形变去扭曲先验形状；拓扑 100% 正确但可能整体错位；形变路线的强对照,高,未读
-C-精修与拓扑,Boundary loss for highly unbalanced segmentation,2018,MIDL,顶会,不读,https://arxiv.org/abs/1812.07032,待查,多数据集,Dice；HD,边界距离损失；处理极不平衡分割,低,未读
 C-精修与拓扑,Anatomically plausible segmentations: Explicitly preserving topology through prior deformations,2024,MIA,顶刊,选读,https://doi.org/10.1016/j.media.2024.103222,待查,心脏,Dice；拓扑,TEDS 路线的期刊扩展版；做形变修复绕不开,中,未读
 C-精修与拓扑,Spline refinement with differentiable rendering,2025,MICCAI,顶会,选读,https://arxiv.org/abs/2503.14525,待查,血管,Dice；拓扑,用可微渲染把血管轮廓细化成样条；属于结构先验路线,中,未读
 C-精修与拓扑,Parametric shape models for vessels learned from segmentations via differentiable voxelization,2025,ShapeMI@MICCAI,良好,选读,https://arxiv.org/abs/2507.02576,待查,血管,Dice,从分割里学参数化血管形状模型；可做修复的形状先验,中,未读
-C-精修与拓扑,Region Growing with Convolutional Neural Networks for Biomedical Image Segmentation,2020,arXiv,一般,不读,https://arxiv.org/abs/2009.11717,待查,生物医学,—,从种子点区域生长；本质是局部扩散修复；和 NCA 同源但太旧,低,未读
-C-精修与拓扑,Meta-Tubular-Net: A Robust Topology-Aware Re-Weighting Network for Retinal Vessel Segmentation,2022,SSRN,存疑,不读,https://doi.org/10.2139/ssrn.4132287,待查,DRIVE 等,—,SSRN 预印本；老师明确说这类不要看；有正式版再补,低,未读
 C-精修与拓扑,Optimized Vessel Segmentation: A Structure-Agnostic Approach With Small Vessel Enhancement and Morphological Correction,2025,TIP,顶刊,必读,https://doi.org/10.1109/TIP.2025.3607583,待查,血管,Dice,小血管增强+形态学校正；最新的血管修复式方法；必须当 baseline,高,未读
 D-图像生成I2I,Image-to-Image Translation with Conditional Adversarial Networks (pix2pix),2017,CVPR,顶会,必读,https://arxiv.org/abs/1611.07004,https://github.com/phillipi/pix2pix,多数据集,视觉；FCN-score,老师说的“断裂图→完整图”I2I 基线；必须有它做对比,高,未读
 D-图像生成I2I,Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks,2017,ICCV,顶会,选读,https://arxiv.org/abs/1703.10593,https://github.com/junyanz/CycleGAN,多数据集,视觉,无配对 I2I；如果断裂/完整图配不上对就用这个,中,未读

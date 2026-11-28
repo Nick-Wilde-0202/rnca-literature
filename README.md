@@ -31,16 +31,18 @@ rnca-literature/
 
 **你现在只需要动三个东西**：`一句话`、`代码链接(待查的)`、`状态`。其余都填好了。
 
-当前统计：50 篇 —— **必读 22 篇**，选读 18 篇，不读 8 篇，已读 2 篇。
+当前统计：41 篇 —— **必读 21 篇**，选读 18 篇，已读 2 篇。
+分类：A-rNCA基准 1 ｜ B-NCA家族 12 ｜ C-精修与拓扑 14 ｜ D-图像生成I2I 9 ｜ E-血管分割基线 5。
 
 ### 文献来源（老师问起时用这个）
 
 | 来源 | 篇数 | 说明 |
 |---|---|---|
-| rNCA 参考文献 | 11 | B 类的主干：Growing NCA、VNCA、GoalNCA、DyNCA、Med-NCA、M3D-NCA、NoiseNCA、CAX、NCA-Morph、NCAdapt、Diff-NCA |
-| 引用 rNCA 的后续工作 | 1 | NCA 综述（2026）。全部后续引用只有 3 篇，另外 2 篇是多类边界精修、结肠息肉递归精修 |
-| 我补充的 | 1 | μNCA（rNCA 没引，但老师提过“几十个参数”那类工作） |
-| 按任务补的 | 37 | 精修/拓扑、I2I 扩散、血管 baseline |
+| rNCA 参考文献 | 11 | B 类主干：Growing NCA、VNCA、GoalNCA、DyNCA、Med-NCA、M3D-NCA、NoiseNCA、CAX、NCA-Morph、NCAdapt、Diff-NCA |
+| 我补充的 | 1 | μNCA（rNCA 没引，老师提过“几十个参数”那类工作） |
+| 按任务补的 | 29 | 精修/拓扑、I2I 扩散、血管 baseline |
+
+注：引用 rNCA 的后续工作共 3 篇（1 篇综述 + 2 篇 preprint），因水平不足已移除。
 
 ### 等级规则（老师的要求）
 
