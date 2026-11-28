@@ -68,22 +68,23 @@
 2. **加状态维度**：把新特征作为额外状态通道，跟着一起迭代
 3. **输出融合**：新分支出候选结果，用门控/残差和 rNCA 输出合并
 
-## 两个 work（可多部件，但要能拆开消融）
+## 两个 work（每个最多 1 主件 + 1 配件，配件不默认开）
 
-**Work 1：全局 + 强感知（打长断裂）**
-- 加：多尺度/傅里叶全局分支（DyNCA、Diff-NCA）
-- 换：图像感知层换更强特征
+**Work 1：加一条全局/低频通路（打长断裂）**
+- 主件：在状态拼接前加一条低频（傅里叶/降采样）通路，来自 Diff-NCA、Med-NCA
+- 配件（备选，先不开）：图像感知换多尺度（DyNCA）
 - 对照：原版 rNCA、Deep Closing
-- 消融：只加全局 / 只换感知 / 两者都上
+- 成功标准：长断裂样本（初始 Dice 低）涨，简单样本不掉
 
-**Work 2：生成式修复（打模糊与缺失）**
-- 串：前置生成模型（Palette/pix2pix）先出候选完整图，rNCA 在其上做拓扑修复
-- 或 换：迭代机制换成条件去噪（SegRefiner/RePaint）
-- 加：clDice/骨架召回损失
-- 对照：原版 rNCA、SegRefiner、RePaint
-- 消融：只用生成 / 生成+rNCA / rNCA+新损失
+**Work 2：换损失（打提升幅度）**
+- 主件：MSE → clDice（或骨架召回），来自 clDice、Skeleton Recall
+- 配件（备选，先不开）：去噪式迭代（SegRefiner/RePaint）——成本高，等 Work 2 主件跑通再说
+- 对照：原版 rNCA、Optimized Vessel
+- 成功标准：clDice 与 Δβ1 涨，Dice 不降
 
 纪律：一个 work 里可以塞多个部件，但**每个部件必须能单独关掉**，否则说不清是谁的功劳。
+生成模型（Palette/pix2pix/RePaint）单独列成候选的第三个 work，不当配件塞进前两个。
+
 
 
 
