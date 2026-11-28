@@ -20,7 +20,7 @@ rnca-literature/
 | 年份 | 已填 | 发表年 |
 | venue | 已填 | 会议/期刊简称（TMI、MICCAI、CVPR…） |
 | **等级** | 已填 | 顶刊 / 顶会 / 良好 / 一般 / 存疑（老师要求：只看好的） |
-| **建议** | 已填 | 必读 / 选读 / 不读 / 已读 |
+| **建议** | 已填 | 必读 / 已读（以后新增的再标选读 / 不读） |
 | 论文链接 | 已填 | arXiv 或 DOI |
 | **代码链接** | 部分「待查」 | 官方 GitHub；没有写「无」 |
 | 数据集 | 已填 | 用的什么数据 |
@@ -31,18 +31,17 @@ rnca-literature/
 
 **你现在只需要动三个东西**：`一句话`、`代码链接(待查的)`、`状态`。其余都填好了。
 
-当前统计：41 篇 —— **必读 21 篇**，选读 18 篇，已读 2 篇。
-分类：A-rNCA基准 1 ｜ B-NCA家族 12 ｜ C-精修与拓扑 14 ｜ D-图像生成I2I 9 ｜ E-血管分割基线 5。
+当前统计：21 篇 —— **必读 19 篇**，已读 2 篇。
+分类：A-rNCA基准 1 ｜ B-NCA家族 6 ｜ C-精修与拓扑 6 ｜ D-图像生成I2I 4 ｜ E-血管分割基线 4。
 
 ### 文献来源（老师问起时用这个）
 
 | 来源 | 篇数 | 说明 |
 |---|---|---|
-| rNCA 参考文献 | 11 | B 类主干：Growing NCA、VNCA、GoalNCA、DyNCA、Med-NCA、M3D-NCA、NoiseNCA、CAX、NCA-Morph、NCAdapt、Diff-NCA |
-| 我补充的 | 1 | μNCA（rNCA 没引，老师提过“几十个参数”那类工作） |
-| 按任务补的 | 29 | 精修/拓扑、I2I 扩散、血管 baseline |
+| rNCA 参考文献 | 6 | Growing NCA、GoalNCA、Med-NCA、M3D-NCA、NCAdapt、Diff-NCA（从 46 条参考文献里逐条追出） |
+| 按任务补的 | 15 | 精修/拓扑 6、I2I 生成 4、血管 baseline 4、rNCA 本体 1 |
 
-注：引用 rNCA 的后续工作共 3 篇（1 篇综述 + 2 篇 preprint），因水平不足已移除。
+已移除：NCA 综述、μNCA、CRF 类、2019-2021 的旧精修方法、DyNCA/NoiseNCA/CAX/NCA-Morph、VNCA、LDM/DDIM/ControlNet/CycleGAN/MedSegDiff、CE-Net。需要时再按名字找回来。
 
 ### 等级规则（老师的要求）
 
