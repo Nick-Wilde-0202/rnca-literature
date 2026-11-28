@@ -49,14 +49,3 @@ E-血管分割基线,nnU-Net: Self-adapting Framework for U-Net-Based Medical Im
 E-血管分割基线,CE-Net: Context Encoder Network for 2D Medical Image Segmentation,2019,TMI,顶刊,必读,https://arxiv.org/abs/1903.02740,https://github.com/Guzaiwang/CE-Net,血管；视盘,Dice,DRIVE 上常用的强 baseline,高,未读
 E-血管分割基线,SA-UNet: Spatial Attention U-Net for Retinal Vessel Segmentation,2020,ICPR,良好,必读,https://arxiv.org/abs/2004.03696,https://github.com/clguo/SA-UNet,DRIVE；CHASE；STARE,Dice；Se；Sp,视网膜血管专用 baseline；轻量,高,未读
 E-血管分割基线,Swin-Unet: Unet-like Pure Transformer for Medical Image Segmentation,2021,ECCVW,良好,必读,https://arxiv.org/abs/2105.05537,https://github.com/HuCaoFighting/Swin-Unet,多数据集,Dice,rNCA 的零样本泛化实验就是用 Swin 的预测；你要复现它,高,未读
-F-其他,Fully Convolutional Networks for Semantic Segmentation,2015,CVPR,顶会,不读,https://arxiv.org/abs/1605.06211,待查,VOC,mIoU,分割开山之作；写 related work 一句话带过,低,未读
-F-其他,Swin Transformer: Hierarchical Vision Transformer using Shifted Windows,2021,ICCV,顶会,选读,https://arxiv.org/abs/2103.14030,待查,多数据集,—,Swin 骨干原文；你复现 Swin-Unet 时看,低,未读
-F-其他,CCNet: Criss-Cross Attention for Semantic Segmentation,2019,ICCV,顶会,不读,https://arxiv.org/abs/1811.11721,待查,Cityscapes,mIoU,早期全局注意力方案；已过时,低,未读
-F-其他,Ridge-based vessel segmentation in color images of the retina (DRIVE),2004,TMI,顶刊,已读,https://doi.org/10.1109/TMI.2004.825627,待查,DRIVE,—,DRIVE 数据集来源；写数据部分要引,高,已读
-F-其他,Deep Learning Techniques for Automatic MRI Cardiac Multi-Structures Segmentation (ACDC),2018,TMI,顶刊,已读,https://doi.org/10.1109/TMI.2018.2837502,待查,ACDC,Dice,ACDC 数据集来源,中,已读
-F-其他,CHAOS - Combined (CT-MR) Healthy Abdominal Organ Segmentation Challenge Data,2019,Zenodo,—,已读,https://doi.org/10.5281/zenodo.3362844,待查,CHAOS,Dice,CHAOS 数据集；rNCA 肝脏填洞实验用,中,已读
-F-其他,Theory of Self-Reproducing Automata,1966,书,—,选读,https://doi.org/10.1016/0020-0271(69)90026-6,无,—,—,细胞自动机思想源头；讲 NCA 来历时引,低,未读
-F-其他,On the first Betti number of a constant negatively curved manifold,1976,Annals of Math,顶刊,不读,https://doi.org/10.2307/1971046,无,—,—,Betti 数的数学出处；只需要知道定义,低,未读
-F-其他,Morphological Image Analysis: Principles and Applications,2003,书,—,不读,无,无,—,—,形态学腐蚀/开运算/填洞的出处；查手册即可,低,未读
-F-其他,Few-Shot Learning Enables Population-Scale Analysis of Leaf Traits,2023,Plant Phenomics,良好,不读,https://arxiv.org/abs/2301.10351,待查,叶片,—,被 rNCA 引用但和你的任务无关,低,未读
-F-其他,Fast detection of slender bodies in high density microscopy data,2023,Communications Biology,良好,不读,https://arxiv.org/abs/2301.04460,待查,显微图像,—,细长体检测；和任务只是间接相关,低,未读
