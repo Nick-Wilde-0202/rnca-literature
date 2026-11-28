@@ -1,0 +1,62 @@
+分类,标题,年份,venue,论文链接,代码链接,数据集,指标,一句话,相关性,状态
+A-rNCA基准,rNCA: Self-Repairing Segmentation Masks,2025,MIDL 2026,https://arxiv.org/abs/2512.13397,https://github.com/maltesilber/rnca,DRIVE; ACDC; CHAOS,Dice; clDice; ASSD; HD; Δβ0; Δβ1,把 NCA 当插件式掩膜修复器：输入任意模型的粗掩膜，迭代 64 步接断口、剪碎片，不重训原模型,高,已读
+B-NCA家族,Growing Neural Cellular Automata,2020,Distill,https://distill.pub/2020/growing-ca/,文内 colab,合成图案,视觉,所有 NCA 的母体：16 维状态+3x3 感知+MLP+alive masking+样本池,高,在读
+B-NCA家族,μNCA: Texture Generation with Ultra-Compact Neural Cellular Automata,2021,arXiv,https://arxiv.org/abs/2111.13545,待查,纹理,视觉,极简 NCA，最少 68 个参数，说明还能再压一个数量级,中,未读
+B-NCA家族,Variational Neural Cellular Automata,2022,ICLR,https://arxiv.org/abs/2201.12360,待查,合成,似然,把 NCA 变成概率生成模型，能从严重破坏中恢复，可给修复结果加不确定性,中,未读
+B-NCA家族,Goal-Guided Neural Cellular Automata,2022,arXiv,https://arxiv.org/abs/2205.06806,待查,合成,视觉,用 goal 编码逐步控制细胞行为，是做“指令式修复”的现成做法,高,未读
+B-NCA家族,DyNCA: Real-Time Dynamic Texture Synthesis Using Neural Cellular Automata,2023,CVPR,https://arxiv.org/abs/2211.11417,待查,动态纹理,视觉,多尺度 NCA + 实时控制，能缓解只看 3x3 的局限,中,未读
+B-NCA家族,Med-NCA: Robust and Lightweight Segmentation with Neural Cellular Automata,2023,IPMI,https://arxiv.org/abs/2302.03473,待查,hippocampus; prostate,Dice,两阶段：先低分辨率全局通信再分块分割，比 UNet 高 2-3 Dice 且小 500 倍，正好补 rNCA 的长程短板,高,未读
+B-NCA家族,M3D-NCA: Robust 3D Segmentation with Built-in Quality Control,2023,MICCAI,https://arxiv.org/abs/2309.02954,待查,3D hippocampus; prostate,Dice,n 级分块做 3D，并用预测方差当质量指标，可用来判断“哪里该修”,高,未读
+B-NCA家族,NoiseNCA: Noisy Seed Improves Spatio-Temporal Continuity of Neural Cellular Automata,2024,ALIFE,https://arxiv.org/abs/2404.06279,待查,纹理,视觉,用噪声当初始状态而不是固定 seed，提升跨尺度稳定性,中,未读
+B-NCA家族,CAX: Cellular Automata Accelerated in JAX,2024,ICLR,https://arxiv.org/abs/2410.02651,https://github.com/maxencefaldor/cax,多任务,—,JAX 实现的 CA 库，最高 2000 倍加速，适合快速刷消融,中,未读
+B-NCA家族,NCA-Morph: Medical Image Registration with Neural Cellular Automata,2024,BMVC,https://arxiv.org/abs/2410.22265,待查,3D 配准,Dice; HD,用 NCA 学形变场做配准，提示“形变模板去贴合”这条修复路线,中,未读
+B-NCA家族,NCAdapt: Dynamic Adaptation with Domain-Specific NCA for Continual Hippocampus Segmentation,2025,WACV,https://arxiv.org/abs/2410.23368,待查,hippocampus,Dice,冻结骨干，每个新域只训 384 参数适配层；换数据集不重训的方法,高,未读
+B-NCA家族,Parameter-efficient diffusion with neural cellular automata (Diff-NCA / FourierDiff-NCA),2025,npj Unconventional Computing,https://doi.org/10.1038/s44335-025-00026-4,待查,病理切片; CelebA,FID,FID,把 NCA 当扩散骨干；傅里叶做早期全局通信；不专门训练就能 inpainting（补全）——扩散+NCA 最贴的一篇,高,未读
+B-NCA家族,Applications of Neural Cellular Automata: State of the Art; Challenges and Opportunities,2026,arXiv,https://arxiv.org/abs/2609.24595,无,—,—,NCA 综述，写了各类改法与医学应用，related work 和选题池直接用它,高,未读
+C-精修与拓扑,SegRefiner: Towards Model-Agnostic Segmentation Refinement with Discrete Diffusion Process,2023,NeurIPS,https://arxiv.org/abs/2312.12425,https://github.com/MengyuWang826/SegRefiner,语义/实例/DIS,Dice; 边界指标,把精修当离散扩散去噪，是“扩散式精修”的直接对手，必须对比,高,未读
+C-精修与拓扑,SegFix: Model-Agnostic Boundary Refinement for Segmentation,2020,ECCV,https://arxiv.org/abs/2007.04269,https://github.com/openseg-group/openseg.pytorch,Cityscapes; ADE20K; GTA5,边界指标,只替换边界像素的预测，改不了断裂，正好论证为什么需要迭代修复,中,未读
+C-精修与拓扑,CascadePSP: Toward Class-Agnostic and Very High-Resolution Segmentation,2020,CVPR,https://arxiv.org/abs/2005.02551,待查,多数据集,边界 IoU,全局+局部级联精修，是 rNCA 论文里的对照之一,中,未读
+C-精修与拓扑,PointRend: Image Segmentation as Rendering,2019,CVPR,https://arxiv.org/abs/1912.08193,https://github.com/facebookresearch/detectron2,COCO; Cityscapes,mIoU,只在不确定的点上自适应细分，可借来做“只修不确定处”的自适应步数,中,未读
+C-精修与拓扑,RefineMask: Towards High-Quality Instance Segmentation with Fine-Grained Features,2021,CVPR,https://arxiv.org/abs/2104.08569,待查,COCO,AP,细粒度特征逐步精修实例边界,低,未读
+C-精修与拓扑,Look Closer to Segment Better: Boundary Patch Refinement,2021,CVPR,https://arxiv.org/abs/2104.05239,待查,Cityscapes; COCO,AP,把边界 patch 放大再精修，和“切块修复”思路接近,低,未读
+C-精修与拓扑,Deepstrip: High-Resolution Boundary Refinement,2020,CVPR,https://arxiv.org/abs/2003.11670,待查,多数据集,边界指标,把边界拉成条带做高分辨率重判,低,未读
+C-精修与拓扑,Deep Closing: Enhancing Topological Connectivity in Medical Tubular Segmentation,2024,TMI,https://doi.org/10.1109/TMI.2024.3405982,待查,管状结构,Dice; 拓扑,学一个形态学闭运算来连断，和 rNCA 目标最像的传统路线,高,未读
+C-精修与拓扑,Efficient Inference in Fully Connected CRFs with Gaussian Edge Potentials,2011,NIPS,https://arxiv.org/abs/1210.5644,待查,多数据集,像素准确率,经典后处理，rNCA 的对照之一；只修边界不接断,低,未读
+C-精修与拓扑,Conditional Random Fields as Recurrent Neural Networks,2015,ICCV,https://arxiv.org/abs/1502.03240,待查,VOC, mIoU,把 CRF 做成 RNN 端到端，历史对照,低,未读
+C-精修与拓扑,Topology-Preserving Deep Image Segmentation (TopoLoss),2019,NeurIPS,https://arxiv.org/abs/1906.05404,待查,多数据集,Betti 误差,用持久同调做可微损失强制 Betti 数一致；rNCA 刻意不用拓扑损失，是空白点,高,未读
+C-精修与拓扑,A Topological Loss Function for Deep Learning based Segmentation using Persistent Homology,2019,TPAMI,https://arxiv.org/abs/1910.01877,待查,多数据集,Betti 误差,另一条拓扑损失路线，比 TopoLoss 更偏理论,中,未读
+C-精修与拓扑,clDice: A Novel Topology-Preserving Loss Function for Tubular Structure Segmentation,2020,CVPR,https://arxiv.org/abs/2003.07311,待查,血管/道路/神经元,Dice; clDice,中心线 Dice，血管分割最常用的拓扑损失，也是 rNCA 的评价指标,高,未读
+C-精修与拓扑,Skeleton Recall Loss for Connectivity Conserving Segmentation of Thin Tubular Structures,2024,ECCV,https://arxiv.org/abs/2404.03010,待查,5 个公开数据集,Dice; 拓扑,骨架召回损失，比拓扑损失省 90% 显存且支持多类,高,未读
+C-精修与拓扑,TEDS-Net: Enforcing Diffeomorphisms in Spatial Transformers to Guarantee Topology Preservation,2021,MICCAI,https://arxiv.org/abs/2107.13542,https://github.com/mwyburd/TEDS-Net,心肌,拓扑正确率; Dice,学同胚形变去扭曲先验形状，拓扑 100% 正确但可能整体错位；形变路线的强对照,高,未读
+C-精修与拓扑,Boundary loss for highly unbalanced segmentation,2018,MIDL,https://arxiv.org/abs/1812.07032,待查,多数据集,Dice; HD,边界距离损失，处理极不平衡分割,低,未读
+C-精修与拓扑,Anatomically plausible segmentations: Explicitly preserving topology through prior deformations,2024,Medical Image Analysis,https://doi.org/10.1016/j.media.2024.103222,待查,心脏,Dice; 拓扑,TEDS 路线的期刊扩展版，做形变修复绕不开,中,未读
+C-精修与拓扑,Spline refinement with differentiable rendering,2025,MICCAI,https://arxiv.org/abs/2503.14525,待查,血管,Dice; 拓扑,用可微渲染把血管轮廓细化成样条，属于“结构先验”路线,中,未读
+C-精修与拓扑,Parametric shape models for vessels learned from segmentations via differentiable voxelization,2025,ShapeMI@MICCAI,https://arxiv.org/abs/2507.02576,待查,血管,Dice,从分割里学参数化血管形状模型，可做修复的形状先验,中,未读
+C-精修与拓扑,Region Growing with Convolutional Neural Networks for Biomedical Image Segmentation,2020,arXiv,https://arxiv.org/abs/2009.11717,待查,生物医学,–,从种子点区域生长，本质是“局部扩散”修复，和 NCA 思想同源,中,未读
+C-精修与拓扑,Meta-Tubular-Net: A Robust Topology-Aware Re-Weighting Network for Retinal Vessel Segmentation,2022,SSRN,https://doi.org/10.2139/ssrn.4132287,待查,DRIVE 等,–,视网膜血管的拓扑感知重加权，直接相关任务,中,未读
+C-精修与拓扑,Optimized Vessel Segmentation: A Structure-Agnostic Approach With Small Vessel Enhancement and Morphological Correction,2025,TIP,https://doi.org/10.1109/TIP.2025.3607583,待查,血管,Dice,小血管增强+形态学校正，最新的血管修复式方法，必须当 baseline,高,未读
+D-图像生成I2I,Image-to-Image Translation with Conditional Adversarial Networks (pix2pix),2017,CVPR,https://arxiv.org/abs/1611.07004,https://github.com/phillipi/pix2pix,多数据集,视觉; FCN-score,老师说的“断裂图→完整图”I2I 基线，必须有它做对比,高,未读
+D-图像生成I2I,Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks,2017,ICCV,https://arxiv.org/abs/1703.10593,https://github.com/junyanz/CycleGAN,多数据集,视觉,无配对 I2I；如果你的断裂/完整图配不上对，用这个,中,未读
+D-图像生成I2I,Denoising Diffusion Probabilistic Models,2020,NeurIPS,https://arxiv.org/abs/2006.11239,https://github.com/hojonathanho/diffusion,CIFAR; CelebA,FID,扩散模型基础，后面所有扩散工作的引用起点,高,未读
+D-图像生成I2I,Denoising Diffusion Implicit Models,2020,ICLR,https://arxiv.org/abs/2010.02502,https://github.com/ermongroup/ddim,多数据集,FID,把扩散采样加速到几十步，做实验省时间,中,未读
+D-图像生成I2I,High-Resolution Image Synthesis with Latent Diffusion Models,2022,CVPR,https://arxiv.org/abs/2112.10752,https://github.com/CompVis/latent-diffusion,多数据集,FID,在隐空间做扩散，大图/大分辨率时参数量更友好,中,未读
+D-图像生成I2I,Adding Conditional Control to Text-to-Image Diffusion Models (ControlNet),2023,ICCV,https://arxiv.org/abs/2302.05543,https://github.com/lllyasviel/ControlNet,多数据集,FID,给扩散加空间条件，正是“输入断裂图控制生成”的通用做法,中,未读
+D-图像生成I2I,Palette: Image-to-Image Diffusion Models,2022,SIGGRAPH,https://arxiv.org/abs/2111.05826,https://github.com/Janspiry/Palette-Image-to-Image-Diffusion-Models,多任务,FID; PSNR,统一框架做上色/修复/翻译，你的 I2I 主对照之一,高,未读
+D-图像生成I2I,RePaint: Inpainting using Denoising Diffusion Probabilistic Models,2022,CVPR,https://arxiv.org/abs/2201.09865,https://github.com/andreas128/RePaint,多数据集,LPIPS; FID,扩散做补全的经典，和“修复断裂”最接近的生成式方法,高,未读
+D-图像生成I2I,MedSegDiff: Medical Image Segmentation with Diffusion Probabilistic Model,2023,MIDL,https://arxiv.org/abs/2211.00611,https://github.com/WuJunde/MedSegDiff,多数据集,Dice,用扩散直接做医学分割，是“扩散+分割”的另一条路线,中,未读
+E-血管分割基线,U-Net: Convolutional Networks for Biomedical Image Segmentation,2015,MICCAI,https://arxiv.org/abs/1505.04597,https://github.com/milesial/Pytorch-UNet,多数据集,Dice,你训练 rNCA 时用的粗掩膜来源，也是最低 baseline,高,已读
+E-血管分割基线,nnU-Net: Self-adapting Framework for U-Net-Based Medical Image Segmentation,2018,arXiv,https://arxiv.org/abs/1809.10486,https://github.com/MIC-DKFZ/nnUNet,多数据集,Dice,医学分割最强通用 baseline，血管任务上必须有它的数,高,未读
+E-血管分割基线,CE-Net: Context Encoder Network for 2D Medical Image Segmentation,2019, TMI,https://arxiv.org/abs/1903.02740,https://github.com/Guzaiwang/CE-Net,血管; 视盘,Dice,DRIVE 上常用的强 baseline,高,未读
+E-血管分割基线,SA-UNet: Spatial Attention U-Net for Retinal Vessel Segmentation,2020,ICPR,https://arxiv.org/abs/2004.03696,https://github.com/clguo/SA-UNet,DRIVE; CHASE; STARE,Dice; Se; Sp,视网膜血管专用 baseline，轻量,高,未读
+E-血管分割基线,Swin-Unet: Unet-like Pure Transformer for Medical Image Segmentation,2021,ECCVW,https://arxiv.org/abs/2105.05537,https://github.com/HuCaoFighting/Swin-Unet,多数据集,Dice,rNCA 的零样本泛化实验就是用 Swin 的预测，你要复现它,高,未读
+F-其他,Fully Convolutional Networks for Semantic Segmentation,2015,CVPR,https://arxiv.org/abs/1605.06211,待查,VOC,mIoU,分割开山之作，写 related work 用,低,未读
+F-其他,Swin Transformer: Hierarchical Vision Transformer using Shifted Windows,2021,ICCV,https://arxiv.org/abs/2103.14030,待查,多数据集,–,Swin 骨干原文,低,未读
+F-其他,CCNet: Criss-Cross Attention for Semantic Segmentation,2019,ICCV,https://arxiv.org/abs/1811.11721,待查,Cityscapes,mIoU,早期全局注意力方案，可借鉴“全局信息”做法,低,未读
+F-其他,Ridge-based vessel segmentation in color images of the retina (DRIVE),2004,TMI,https://doi.org/10.1109/TMI.2004.825627,待查,DRIVE,–,DRIVE 数据集来源，写数据部分要引,高,已读
+F-其他,Deep Learning Techniques for Automatic MRI Cardiac Multi-Structures Segmentation (ACDC),2018,TMI,https://doi.org/10.1109/TMI.2018.2837502,待查,ACDC,Dice,ACDC 数据集来源,中,已读
+F-其他,CHAOS - Combined (CT-MR) Healthy Abdominal Organ Segmentation Challenge Data,2019,–,https://doi.org/10.5281/zenodo.3362844,待查,CHAOS,Dice,CHAOS 数据集，rNCA 肝脏填洞实验用,中,已读
+F-其他,Theory of Self-Reproducing Automata,1966,书,https://doi.org/10.1016/0020-0271(69)90026-6,无,–,–,细胞自动机思想源头，讲 NCA 来历时引,低,未读
+F-其他,On the first Betti number of a constant negatively curved manifold,1976,Annals of Math,https://doi.org/10.2307/1971046,无,–,–,Betti 数的数学出处，解释 Δβ0/Δβ1 指标时引,低,未读
+F-其他,Morphological Image Analysis: Principles and Applications,2003,书,无,无,–,–,形态学腐蚀/开运算/填洞的出处，rNCA 的对手方法用到,低,未读
+F-其他,Few-Shot Learning Enables Population-Scale Analysis of Leaf Traits,2023,Plant Phenomics,https://arxiv.org/abs/2301.10351,待查,叶片,–,被 rNCA 引用但和你的任务无关,低,未读
+F-其他,Fast detection of slender bodies in high density microscopy data,2023,Communications Biology,https://arxiv.org/abs/2301.04460,待查,显微图像,–,细长体检测，和管状结构有点间接关系,低,未读
