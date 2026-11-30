@@ -8,6 +8,9 @@
 rnca-literature/
 ├── README.md        本文件：怎么用、怎么读、怎么填
 ├── papers.csv       主表，所有论文（Excel / VS Code 都能开）
+├── nca_family.csv   NCA 家族演进表（按年份，汇报时直接用）
+├── vessel_baselines.csv  血管分割 baseline 对照表
+├── 两个work文献梳理.md
 └── gaps.md          idea 与疑问记录本
 ```
 
@@ -31,8 +34,9 @@ rnca-literature/
 
 **你现在只需要动三个东西**：`一句话`、`代码链接(待查的)`、`状态`。其余都填好了。
 
-当前统计：22 篇 —— **必读 20 篇**，已读 2 篇。
-分类：A-rNCA基准 1 ｜ B-NCA家族 6 ｜ C-精修与拓扑 6 ｜ D-图像生成I2I 4 ｜ E-血管分割基线 4 ｜ F-基础模型 1。
+当前统计：35 篇 —— 必读 26 ｜ 可选 7 ｜ 状态已读 4（rNCA、U-Net、Skeleton Recall、Dilated Conv 2016）。
+分类：A-rNCA基准 1 ｜ B-NCA家族 10 ｜ C-精修与拓扑 7 ｜ D-图像生成I2I 4 ｜ E-血管分割基线 4 ｜ F-基础模型 2 ｜ G-长程与Mamba 7。
+NCA 家族演进表见 `nca_family.csv`：23 条（含 μNCA、DyNCA、M3D-NCA、NoiseNCA、NCA-Morph、NCAdapt）。
 
 ### 文献来源（老师问起时用这个）
 
@@ -42,6 +46,7 @@ rnca-literature/
 | 按任务补的 | 16 | 精修/拓扑 6、I2I 生成 4、血管 baseline 4、rNCA 本体 1、基础模型 1（DINOv2，Work 2 部件） |
 
 已移除：NCA 综述、μNCA、CRF 类、2019-2021 的旧精修方法、DyNCA/NoiseNCA/CAX/NCA-Morph、VNCA、LDM/DDIM/ControlNet/CycleGAN/MedSegDiff、CE-Net。需要时再按名字找回来。
+（上述只是从 `papers.csv` 主表里撤掉，**家族演进信息仍完整保留在 `nca_family.csv`**，那里按年份排。）
 
 ### 等级规则（老师的要求）
 
