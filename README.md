@@ -17,7 +17,7 @@ rnca-literature/
 
 | 列 | 谁来填 | 填什么 |
 |---|---|---|
-| 分类 | 已填 | A-rNCA基准 / B-NCA家族 / C-精修与拓扑 / D-图像生成I2I / E-血管分割基线 |
+| 分类 | 已填 | A-rNCA基准 / B-NCA家族 / C-精修与拓扑 / D-图像生成I2I / E-血管分割基线 / F-基础模型 / G-长程与Mamba |
 | 标题 | 已填 | 论文全名 |
 | 年份 | 已填 | 发表年 |
 | venue | 已填 | 会议/期刊简称（TMI、MICCAI、CVPR…） |
@@ -33,8 +33,8 @@ rnca-literature/
 
 **你现在只需要动三个东西**：`一句话`、`代码链接(待查的)`、`状态`。其余都填好了。
 
-当前统计：35 篇 —— 必读 26 ｜ 可选 7 ｜ 状态已读 4（rNCA、U-Net、Skeleton Recall、Dilated Conv 2016）。
-分类：A-rNCA基准 1 ｜ B-NCA家族 10 ｜ C-精修与拓扑 7 ｜ D-图像生成I2I 4 ｜ E-血管分割基线 4 ｜ F-基础模型 2 ｜ G-长程与Mamba 7。
+当前统计：25 篇 —— 必读 24 ｜ 可选 1 ｜ 状态已读 8（rNCA、Growing NCA、Med-NCA、clDice、Skeleton Recall、U-Net、Serp-Mamba、Dilated Conv 2016）。
+分类：A-rNCA基准 1 ｜ B-NCA家族 6 ｜ C-精修与拓扑 6 ｜ D-图像生成I2I 4 ｜ E-血管分割基线 4 ｜ F-基础模型 1 ｜ G-长程与Mamba 3。
 NCA 家族演进表见 `nca_family.csv`：23 条（含 μNCA、DyNCA、M3D-NCA、NoiseNCA、NCA-Morph、NCAdapt）。
 
 ### 文献来源（老师问起时用这个）
@@ -42,9 +42,10 @@ NCA 家族演进表见 `nca_family.csv`：23 条（含 μNCA、DyNCA、M3D-NCA�
 | 来源 | 篇数 | 说明 |
 |---|---|---|
 | rNCA 参考文献 | 6 | Growing NCA、GoalNCA、Med-NCA、M3D-NCA、NCAdapt、Diff-NCA（从 46 条参考文献里逐条追出） |
-| 按任务补的 | 16 | 精修/拓扑 6、I2I 生成 4、血管 baseline 4、rNCA 本体 1、基础模型 1（DINOv2，Work 2 部件） |
+| 按任务补的 | 19 | 精修/拓扑 6、I2I 生成 4、血管 baseline 4、长程 3、rNCA 本体 1、基础模型 1（DINOv2，Work 2 部件） |
 
-已移除：NCA 综述、μNCA、CRF 类、2019-2021 的旧精修方法、DyNCA/NoiseNCA/CAX/NCA-Morph、VNCA、LDM/DDIM/ControlNet/CycleGAN/MedSegDiff、CE-Net。需要时再按名字找回来。
+已从主表移除、只在 `nca_family.csv` 里保留的：NCA 综述、μNCA、DyNCA、NoiseNCA、CAX、NCA-Morph、VNCA、MedSegDiffNCA、OctreeNCA、预测不确定性、MED-NCA 期刊扩展版。
+另移除：CRF 类、2019-2021 旧精修方法、LDM/DDIM/ControlNet/CycleGAN/MedSegDiff、CE-Net、Spline refinement、VesselMamba、MambaVesselNet、TA-Mamba、Multi-scale Vision Mamba-UNet、RetSAM。需要时按名字找回来。
 （上述只是从 `papers.csv` 主表里撤掉，**家族演进信息仍完整保留在 `nca_family.csv`**，那里按年份排。）
 
 ### 等级规则（老师的要求）
