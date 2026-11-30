@@ -10,7 +10,6 @@ rnca-literature/
 ├── papers.csv       主表，所有论文（Excel / VS Code 都能开）
 ├── nca_family.csv   NCA 家族演进表（按年份，汇报时直接用）
 ├── vessel_baselines.csv  血管分割 baseline 对照表
-├── 两个work文献梳理.md
 └── gaps.md          idea 与疑问记录本
 ```
 

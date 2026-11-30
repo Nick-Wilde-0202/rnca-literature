@@ -1,17 +1,17 @@
 序号,方法,年份,venue,类型,DRIVE_Dice,DRIVE_clDice,DRIVE_AUC,CHASE_Dice,CHASE_clDice,CHASE_AUC,STARE_Dice,代码,指标来源,备注
-1,U-Net,2015,MICCAI,CNN 基线,待查,待查,待查,待查,待查,待查,待查,https://github.com/milesial/Pytorch-UNet,论文未报 DRIVE,必须复现的 1 号基线；所有"更复杂架构有用"都要靠它打
+1,U-Net,2015,MICCAI,CNN 基线,待查,待查,待查,待查,待查,待查,待查,https://github.com/milesial/Pytorch-UNet,论文未报 DRIVE,必须复现的 1 号基线；所有“更复杂架构有用”都要靠它打
 2,Attention U-Net,2018,MIDL,CNN 基线,待查,待查,待查,待查,待查,待查,待查,https://github.com/ozan-oktay/Attention-Gated-Networks,论文未报 DRIVE,注意力的经典对照
 3,FR-UNet,2021,Neurocomputing,全分辨率 CNN,待查,待查,待查,待查,待查,待查,待查,https://github.com/lseventeen/FR-UNet,待查,细血管友好；FIVES 基准里表现接近 U-Net
 4,SA-UNet,2021,Pattern Recognition,轻量 CNN,待查,待查,待查,待查,待查,待查,待查,https://github.com/clguo/SA-UNet,待查,结构稀疏；FIVES 基准里偏弱
-5,SCS-Net,2021,Medical Image Analysis,多尺度 CNN,82.14,82.40,98.56,80.46,82.93,98.78,76.29,https://github.com/lseventeen/SCS-Net,论文摘要（三数据集全给）,少见的 Dice 与 clDice 都给全的论文；直接当"clDice 正常水位"参照
+5,SCS-Net,2021,Medical Image Analysis,多尺度 CNN,82.14,82.40,98.56,80.46,82.93,98.78,76.29,https://github.com/lseventeen/SCS-Net,论文摘要（三数据集全给）,少见的 Dice 与 clDice 都给全的论文；直接当“clDice 正常水位”参照
 6,Swin-Unet,2021,ECCVW,Transformer,待查,待查,待查,待查,待查,待查,待查,https://github.com/HuCaoFighting/Swin-Unet,待查,也是 rNCA 零样本泛化实验用的另一个模型
 7,TransUNet,2021,Medical Image Analysis,Transformer,待查,待查,待查,待查,待查,待查,待查,https://github.com/Beckschen/TransUNet,待查,Transformer 系代表
 8,DUNet,2019,Knowledge-Based Systems,可变形卷积,待查,待查,98.56,待查,待查,98.68,待查,待查,综述转引（准确率 0.9697/0.9722/0.9724）,原文报 accuracy 与 AUC 不是 Dice；别混用口径
 9,clDice + U-Net,2020,CVPR,拓扑损失,待查,待查,待查,待查,待查,待查,待查,https://github.com/jocpae/clDice,待查,lab/02 的直接祖先；必须复现的拓扑对照
 10,HM-Mamba,2025,Entropy 27(8):862,SSM/Mamba,83.27,待查,待查,待查,待查,待查,待查,待查,论文自报,5 个数据集（DRIVE/CHASE/STARE/IOSTAR/LES-AV）；长程对照
 11,Serp-Mamba,2025,IEEE TMI,SSM/Mamba,待查,待查,待查,待查,待查,待查,待查,https://github.com/whq-xxh/Serp-Mamba,论文主战场是 UWF-SLO,DRIVE 上不一定有数；lab/03 的机制出处而不是基线
-12,SWinMamba,2025,arXiv 2507.01323,SSM/Mamba,不适用,不适用,不适用,82.43,83.73,待查,不适用,待查,论文自报（测 CHASE-DB1/OCTA-500/DCA1）,少见的专门报 clDice 的 Mamba；clDice 0.8373 可当"长程方案的 clDice 水位"
-13,TED-SCNet,2025,JKSU-CIS,双尺度形态学,待查,待查,98.90,待查,待查,99.02,待查,待查,论文自报（AUC/F1 口径）,原文给 AUC 与 F1（F1 84.3/80.49/84.45）；说明"98%"多是 AUC 不是 Dice
+12,SWinMamba,2025,arXiv 2507.01323,SSM/Mamba,不适用,不适用,不适用,82.43,83.73,待查,不适用,待查,论文自报（测 CHASE-DB1/OCTA-500/DCA1）,少见的专门报 clDice 的 Mamba；clDice 0.8373 可当“长程方案的 clDice 水位”
+13,TED-SCNet,2025,JKSU-CIS,双尺度形态学,待查,待查,98.90,待查,待查,99.02,待查,待查,论文自报（AUC/F1 口径）,原文给 AUC 与 F1（F1 84.3/80.49/84.45）；说明“98%”多是 AUC 不是 Dice
 14,RetSAM,2026,arXiv 2602.07012,SAM 系,待查,待查,待查,待查,待查,待查,待查,待查,论文自报口径不明,17 个数据集；原文称 clDice 平均 34.7、比 SAM2-UNet 高 14 点——口径与常规 clDice 不同，引用前必须读原文
 15,rNCA（我们复现）,2026,MIDL 2026,元胞自动机,93.45,92.48,待查,待查,待查,待查,待查,待查,我们自己训练（patch 级）,注意：这是 64x64 patch 级数字 不能和上面数据集级比较；strong 版 Dice 89.57 / clDice 88.11
-说明,指标口径警告,2026,-,-,-,-,-,-,-,-,-,-,本表,见备注,① 同一数据集各家预处理与 FOV 掩膜不同 数字不可直接横比；② 大量论文把 Accuracy 或 AUC 写成 9x% 与 Dice 混淆；③ DRIVE Dice 常见区间 80-83 超过 85 基本是口径问题；④ 我们的 patch 级 93.45 不是数据集级 SOTA
+说明,指标口径警告,2026,-,-,-,-,-,-,-,-,-,-,本表,① 同一数据集各家预处理与 FOV 掩膜不同 数字不可直接横比；② 大量论文把 Accuracy 或 AUC 写成 9x% 与 Dice 混淆；③ DRIVE Dice 常见区间 80-83 超过 85 基本是口径问题；④ 我们的 patch 级 93.45 不是数据集级 SOTA

@@ -1,16 +1,16 @@
 年份,论文,venue,任务,核心改动,解决的痛点,论文链接,代码,对我们两个work的用处,等级
-2020,Growing Neural Cellular Automata (Mordvintsev et al.),Distill,2D 图案生长与自修复,提出 NCA 框架：局部感知 + 可学更新规则 + 迭代 rollout,把元胞自动机变成可微可训练的生成模型,https://distill.pub/2020/growing-ca/,https://github.com/google-research/self-organising-systems,所有 NCA 工作的源头；rNCA 的"自修复"思想来自这里,必读
+2020,Growing Neural Cellular Automata (Mordvintsev et al.),Distill,2D 图案生长与自修复,提出 NCA 框架：局部感知 + 可学更新规则 + 迭代 rollout,把元胞自动机变成可微可训练的生成模型,https://distill.pub/2020/growing-ca/,https://github.com/google-research/self-organising-systems,所有 NCA 工作的源头；rNCA 的“自修复”思想来自这里,必读
 2020,Self-classifying MNIST Digits (Randazzo et al.),Distill,手写数字自分类,把分类任务写进 NCA 的更新规则,证明 NCA 能做判别而非只是生成,https://distill.pub/2020/selforg/mnist/,同上,说明 NCA 可以当分类器；与本项目关系弱,可选
 2021,Self-Organising Textures (Mordvintsev et al.),Distill,纹理合成与生长,用 NCA 学纹理的局部生成规则,纹理可控生成,https://distill.pub/2021/selforg-textures/,同上,局部规则 + 多尺度感知的用法参照,可选
 2021,Growing 3D Artefacts and Functional Machines with NCA (Sudhakaran et al.),ALIFE 2021,3D 体素生长,把 NCA 从 2D 扩到 3D,3D 自组织与机器人形态生成,https://arxiv.org/abs/2104.00099,https://github.com/ShyamSudhakaran/3D-NCA,3D 扩展思路；本项目不做 3D 可跳过,可选
-2021,Learning Graph Cellular Automata (Grattarola et al.),NeurIPS 2021,图上的元胞自动机,把邻域从网格换成图,非欧结构上的局部规则学习,https://arxiv.org/abs/2110.14237,待查,说明"邻域怎么定义"可以改；我们改成"沿血管的远邻域"有先例,可选
-2021,μNCA: Texture Generation with Ultra-Compact NCA (Mordvintsev et al.),arXiv 2111.13545,极小 NCA / 纹理生成,精简通道与感知核到 68 个参数；量化后仅 68~588 字节,反"过参数化"直觉：NCA 到底要多小才够,https://arxiv.org/abs/2111.13545,待查,支撑"rNCA 只有 12k 参数"的立论；也可当剪枝/量化的依据,可选
-2022,Variational Neural Cellular Automata (Palm et al.),ICLR 2022,随机生长的生成模型,给 NCA 加变分潜变量,让 NCA 能表达"多种可能的生长结果",https://openreview.net/forum?id=7fFO4cMB6G,待查,不确定性思路的祖先；和"多种合理修复结果"有关系,可选
+2021,Learning Graph Cellular Automata (Grattarola et al.),NeurIPS 2021,图上的元胞自动机,把邻域从网格换成图,非欧结构上的局部规则学习,https://arxiv.org/abs/2110.14237,待查,说明“邻域怎么定义”可以改；我们改成“沿血管的远邻域”有先例,可选
+2021,μNCA: Texture Generation with Ultra-Compact NCA (Mordvintsev et al.),arXiv 2111.13545,极小 NCA / 纹理生成,精简通道与感知核到 68 个参数；量化后仅 68~588 字节,反“过参数化”直觉：NCA 到底要多小才够,https://arxiv.org/abs/2111.13545,待查,支撑“rNCA 只有 12k 参数”的立论；也可当剪枝/量化的依据,可选
+2022,Variational Neural Cellular Automata (Palm et al.),ICLR 2022,随机生长的生成模型,给 NCA 加变分潜变量,让 NCA 能表达“多种可能的生长结果”,https://openreview.net/forum?id=7fFO4cMB6G,待查,不确定性思路的祖先；和“多种合理修复结果”有关系,可选
 2022,Goal-Guided NCA (Sudhakaran et al.),ICLR 2022 Workshop,可控生长,把目标向量注入每个细胞,让 NCA 按指令生长而非只复现一种图案,https://mlanthology.org/iclrw/2022/sudhakaran2022iclrw-goalguided/,待查,与 rNCA 的 cond_embedder（图像条件注入）同一思路,可选
-2022,HyperNCA (Najarro et al.),NeurIPS 2022,自动设计 NCA 规则,用超网络生成 NCA 更新规则,免去手调更新规则,https://arxiv.org/abs/2211.00111,待查,与"加支路"是两条路；可当未来工作,可选
+2022,HyperNCA (Najarro et al.),NeurIPS 2022,自动设计 NCA 规则,用超网络生成 NCA 更新规则,免去手调更新规则,https://arxiv.org/abs/2211.00111,待查,与“加支路”是两条路；可当未来工作,可选
 2022,Attention-based NCA (Tesfaldet et al.),Workshop,注意力版 NCA,在更新规则里加自注意力,让细胞能关注更相关的邻居,待查,待查,注意力和我们的长程支路是竞争方案；要在 related work 里提一句,可选
 2023,DyNCA: Real-time Dynamic Texture Synthesis with NCA (Pajouheshgar et al.),CVPR 2023,动态纹理合成,多尺度 NCA + 时间/方向控制,训练后不可控、生成慢,https://arxiv.org/abs/2211.11417,有,多尺度感知可作 ② 感知层扩视野的对照,可选
-2023,M3D-NCA: Robust 3D Segmentation with Built-in Quality Control (Klironomos et al.),MICCAI 2023,3D 医学分割,n 级分块 + 预测方差当质量指标,3D 资源受限、且需知道哪里错,https://arxiv.org/abs/2309.02954,https://github.com/MECLabTUDA/M3D-NCA,方差质量图可用于 ④ 决定"哪里才需要修",必读
+2023,M3D-NCA: Robust 3D Segmentation with Built-in Quality Control (Klironomos et al.),MICCAI 2023,3D 医学分割,n 级分块 + 预测方差当质量指标,3D 资源受限、且需知道哪里错,https://arxiv.org/abs/2309.02954,https://github.com/MECLabTUDA/M3D-NCA,方差质量图可用于 ④ 决定“哪里才需要修”,必读
 2024,Med-NCA (Klironomos et al.),MICCAI 2024 / arXiv 2404.19748,医学图像分割,分块 + 全局池化通信 + 轻量 NCA 骨干,分块导致局部性、需要全局信息,https://arxiv.org/abs/2404.19748,https://github.com/MECLabTUDA/Med-NCA,lab/03 最直接的先例：说明 NCA 加全局通信是公认需求,必读
 2024,NoiseNCA (Mordvintsev et al.),ALIFE 2024,纹理生成,用均匀噪声做初始条件替代固定种子,NCA 是否只记住了训练时的离散化,https://arxiv.org/abs/2404.06279,有,一行改动换初始化（⑤）；可做消融,可选
 2024,NCA-Morph,BMVC 2024,医学图像配准,用 NCA 局部通信迭代输出形变场,配准网络太重,https://arxiv.org/abs/2410.22265,待查,⑦ 输出改形变场的另一条路；可作对比方法,可选
@@ -21,4 +21,4 @@
 2025,NCAdapt,WACV 2025,医学图像持续学习分割,冻结骨干 + 每个新域只加 384 参数适配卷积,新域来了不能重训、又不能遗忘旧域,https://arxiv.org/abs/2410.23368,https://github.com/MECLabTUDA/NCAdapt,① 图像编码外挂 adapter；DRIVE→CHASE 迁移实验,必读
 2025,Neural Cellular Automata: Applications to biology and beyond,Physics of Life Reviews,综述,NCA 在生物与工程中的全景综述,领域缺少统一视角,https://www.sciencedirect.com/science/article/abs/pii/S1571064525001757,无,NCA 演进表的现成素材来源,可选
 2026,rNCA: Self-Repairing Segmentation Masks,MIDL 2026 / arXiv 2512.13397,视网膜血管断裂修复,16 通道状态 + 固定 Sobel 感知 + 64 步 rollout + dropout 模拟修复,分割模型的输入一旦破损就无法恢复,https://arxiv.org/abs/2512.13397,待查,我们的基座；lab/02 与 lab/03 都在它身上改,必读
-2026,Measuring Prediction Uncertainty in NCA,arXiv 2605.26726（MICCAI 2026 投稿）,分割不确定性,扰动-恢复测不确定性,分割模型不知道自己错在哪,https://arxiv.org/abs/2605.26726,待查,后续可接"修完自检"；当前不做,可选
+2026,Measuring Prediction Uncertainty in NCA,arXiv 2605.26726（MICCAI 2026 投稿）,分割不确定性,扰动-恢复测不确定性,分割模型不知道自己错在哪,https://arxiv.org/abs/2605.26726,待查,后续可接“修完自检”；当前不做,可选
